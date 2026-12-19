@@ -1,9 +1,18 @@
-
+import SoftAurora from "@/components/backgrounds/SoftAurora";
 
 export default function Home() {
   return (
-    <div>
-      <h1>Hello world !!!</h1>
-    </div>
+      <div className="relative isolate min-h-screen overflow-hidden bg-background">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-20"
+          >
+            <SoftAurora />
+          </div>
+
+          <main className="relative z-10 mx-auto max-w-5xl px-6 py-12">
+
+          </main>
+      </div>
   );
 }
