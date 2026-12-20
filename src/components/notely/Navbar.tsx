@@ -3,6 +3,7 @@ import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { GITHUB_URL, NAV_LINKS } from "@/constants/navigation";
 import GithubIcon from "@/components/icons/GithubIcon";
+import ThemeSwitcher from "@/components/notely/ThemeSwitcher";
 
 export function Navbar() {
   return (
@@ -29,16 +30,18 @@ export function Navbar() {
             ))}
           </ul>
         </nav>
-
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub repository"
-          className={`${buttonVariants({ variant: "ghost", size: "icon" })} justify-self-end`}
-        >
-          <GithubIcon />
-        </a>
+        <div className="flex items-center justify-end gap-4">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository"
+            className={`${buttonVariants({ variant: "ghost", size: "icon" })} justify-self-end`}
+          >
+            <GithubIcon />
+          </a>
+          <ThemeSwitcher />
+        </div>
       </div>
     </header>
   );
