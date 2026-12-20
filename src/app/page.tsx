@@ -1,6 +1,6 @@
 import SoftAurora from "@/components/backgrounds/SoftAurora";
 import { Navbar } from "@/components/notely/Navbar";
-import { Dropzone, DropzoneEmptyState } from "@/components/kibo-ui/dropzone";
+import { AudioAnalyzer } from "@/components/notely/AudioAnalyzer";
 
 export default function Home() {
   return (
@@ -24,9 +24,7 @@ export default function Home() {
                 transcribe it into clean, editable notes in seconds.
               </p>
             </div>
-            <Dropzone className="h-60 w-full max-w-xl">
-              <DropzoneEmptyState />
-            </Dropzone>
+            <AudioAnalyzer />
           </div>
         </section>
       </main>
