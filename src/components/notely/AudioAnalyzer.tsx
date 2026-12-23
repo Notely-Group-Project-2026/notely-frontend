@@ -1,22 +1,22 @@
 "use client";
 
-import { AlertCircleIcon } from "lucide-react";
+import { useState } from "react";
 
 import {
   Dropzone,
   DropzoneContent,
   DropzoneEmptyState,
 } from "@/components/kibo-ui/dropzone";
-import { PredictionResult } from "@/components/notely/PredictionResult";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { Spinner } from "@/components/ui/spinner";
-import { ACCEPTED_AUDIO_TYPES, MAX_UPLOAD_SIZE_BYTES } from "@/constants/api";
-import { useAudioAnalysis } from "@/hooks/useAudioAnalysis";
 
+const ACCEPTED_AUDIO_TYPES = {
+  "audio/wav": [".wav"],
+  "audio/x-wav": [".wav"],
+  "audio/mpeg": [".mp3"],
+};
+
+// UI-only for now: the dropped file is displayed but never sent anywhere.
 export function AudioAnalyzer() {
-  const { state, analyze, reject } = useAudioAnalysis();
-
-  const file = state.status === "idle" ? undefined : state.file;
+  const [file, setFile] = useState<File>();
 
   return (
     <div className="flex w-full max-w-xl flex-col items-center gap-6">
@@ -25,34 +25,12 @@ export function AudioAnalyzer() {
         accept={ACCEPTED_AUDIO_TYPES}
         maxFiles={1}
         multiple={false}
-        maxSize={MAX_UPLOAD_SIZE_BYTES}
         src={file ? [file] : undefined}
-        disabled={state.status === "loading"}
-        onDrop={([accepted]) => {
-          if (accepted) void analyze(accepted);
-        }}
-        onError={(error) => reject(error.message)}
+        onDrop={([accepted]) => setFile(accepted)}
       >
         <DropzoneEmptyState />
         <DropzoneContent />
       </Dropzone>
-
-      {state.status === "loading" && (
-        <p className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Spinner /> Analyzing…
-        </p>
-      )}
-
-      {state.status === "error" && (
-        <Alert variant="destructive">
-          <AlertCircleIcon />
-          <AlertDescription>{state.error}</AlertDescription>
-        </Alert>
-      )}
-
-      {state.status === "success" && (
-        <PredictionResult predictions={state.result.predictions} />
-      )}
     </div>
   );
 }
