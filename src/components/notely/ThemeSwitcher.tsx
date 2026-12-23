@@ -16,6 +16,7 @@ export default function ThemeSwitcher() {
       variant="ghost"
       size="icon"
       aria-label="Toggle theme"
+      className="cursor-pointer"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <SunIcon className="dark:hidden" />

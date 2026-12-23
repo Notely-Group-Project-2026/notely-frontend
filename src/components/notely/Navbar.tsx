@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
-import { GITHUB_URL, NAV_LINKS } from "@/constants/navigation";
+import { AUTH_ROUTES, GITHUB_URL, NAV_LINKS } from "@/constants/navigation";
 import GithubIcon from "@/components/icons/GithubIcon";
 import ThemeSwitcher from "@/components/notely/ThemeSwitcher";
 
@@ -30,7 +30,19 @@ export function Navbar() {
             ))}
           </ul>
         </nav>
-        <div className="flex items-center justify-end gap-4">
+        <div className="flex items-center justify-end gap-2">
+          <Link
+            href={AUTH_ROUTES.login}
+            className={buttonVariants({ variant: "ghost" })}
+          >
+            Login
+          </Link>
+          <Link
+            href={AUTH_ROUTES.register}
+            className={buttonVariants({ variant: "default" })}
+          >
+            Register
+          </Link>
           <a
             href={GITHUB_URL}
             target="_blank"

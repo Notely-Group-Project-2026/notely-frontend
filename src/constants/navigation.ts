@@ -9,4 +9,9 @@ export const NAV_LINKS: readonly NavLink[] = [
   { label: "About", href: "#about" },
 ];
 
+export const AUTH_ROUTES = {
+  login: "/login",
+  register: "/register",
+} as const;
+
 export const GITHUB_URL = "https://github.com/Notely-Group-Project-2026";
