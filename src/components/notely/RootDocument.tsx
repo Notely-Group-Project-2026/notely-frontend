@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import {ThemeProvider} from "@/components/theme-provider";
+
+import "@/app/globals.css";
+import SoftAurora from "@/components/backgrounds/SoftAurora";
+import { ThemeProvider } from "@/components/theme-provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,12 +15,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Notely",
-  description: "Notely AI - sound to notes transcription",
-};
-
-export default function RootLayout({ children }: LayoutProps<"/">) {
+/** Shared <html>/<body> shell. Each route group renders it from its own root layout. */
+export function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
@@ -32,6 +30,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-0 z-100 opacity-60"
+          >
+            <SoftAurora />
+          </div>
           {children}
         </ThemeProvider>
       </body>

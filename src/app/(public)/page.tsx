@@ -1,16 +1,9 @@
-import SoftAurora from "@/components/backgrounds/SoftAurora";
 import { Navbar } from "@/components/notely/Navbar";
 import { AudioAnalyzer } from "@/components/notely/AudioAnalyzer";
 
 export default function Home() {
   return (
     <div className="relative isolate min-h-screen overflow-hidden bg-background">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 opacity-60"
-      >
-        <SoftAurora />
-      </div>
       <Navbar />
       <main className="relative z-10 mx-auto max-w-5xl px-6">
         <section className="flex min-h-svh items-center">
